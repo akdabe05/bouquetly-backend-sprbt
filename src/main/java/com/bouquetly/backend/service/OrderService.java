@@ -63,8 +63,11 @@ public class OrderService {
             
             // Add add-ons to the subtotal
             if (item.getAddOns() != null) {
-                for (AddOnRequest addOn : item.getAddOns()) {
-                    subtotal = subtotal.add(addOn.getPrice());
+                for (Object addOnObj : item.getAddOns()) {
+                    if (addOnObj instanceof AddOnRequest) {
+                        AddOnRequest addOn = (AddOnRequest) addOnObj;
+                        subtotal = subtotal.add(addOn.getPrice());
+                    }
                 }
             }
             
